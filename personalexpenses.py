@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 # Store transactions
 if "transactions" not in st.session_state:
@@ -47,9 +48,11 @@ elif menu == "add transaction":
 # VIEW TRANSACTION
 elif menu == "view transaction":
     st.header("All Transactions")
+    df = pd.DataFrame(st.session_state.transactions)
+    st.dataframe(df)
 
-    for t in st.session_state.transactions:
-        st.write(t)
+    #for t in st.session_state.transactions:
+        #st.write(t)
 
 # SUMMARY
 elif menu == "summary":
